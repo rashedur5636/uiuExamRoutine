@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কোর্স শিডিউল</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+        }
+
+        /* --- এখানে নতুন CSS কোড যোগ করা হয়েছে --- */
+        #course-list-container {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            /* গ্রিড লেআউট এখন আরও সুসংগঠিত */
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        #course-list-container label {
+            /* পুরো লেবেলটিকে একটি ক্লিক করার যোগ্য ব্লক বানানো হয়েছে */
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            transition: background-color 0.2s;
+        }
+        #course-list-container label:hover {
+            background-color: #e2e2e2;
+        }
+        #course-list-container input[type="checkbox"] {
+            /* চেকবক্সের আকার এবং মার্জিন ঠিক করা হয়েছে */
+            width: 16px;
+            height: 16px;
+            margin-right: 10px;
+            accent-color: #007bff; /* চেকবক্সের রঙ পরিবর্তন */
+        }
+        /* --- নতুন CSS কোড শেষ --- */
+
+        #searchButton {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        #searchButton:hover {
+            background-color: #0056b3;
+        }
+        .result-group {
+            border-left: 3px solid #0056b3;
+            padding-left: 15px;
+            margin-top: 20px;
+        }
+        .time-group {
+            margin-bottom: 10px;
+        }
+        .time-group h3 {
+            margin: 0;
+            color: #555;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 5px 0 0 0;
+        }
+        li {
+            padding: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>কোর্স শিডিউল অনুসন্ধান</h1>
+        <p>আপনার প্রয়োজনীয় কোর্সগুলো নির্বাচন করুন:</p>
+        <div id="course-list-container">
+            </div>
+        <button id="searchButton">নির্বাচিত কোর্সগুলোর শিডিউল দেখুন</button>
+        <div id="results">
+            </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
